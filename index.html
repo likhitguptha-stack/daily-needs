@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVNIET Results Portal</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f5fb;margin:0;color:#1e293b}
+header{background:#123c78;color:white;text-align:center;padding:22px}
+.container{max-width:1000px;width:92%;margin:25px auto}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
+h2{color:#123c78}
+input,select,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+button{background:#1556a8;color:white;border:0;cursor:pointer;font-weight:bold}
+.secondary{background:#64748b}
+.danger{background:#c62828}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #dbe3ef;padding:10px;text-align:left}
+th{background:#e8f1ff}
+.table-wrap{overflow-x:auto}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:#e8f1ff;padding:15px;border-radius:8px;flex:1;min-width:120px}
+.message{font-weight:bold}
+footer{text-align:center;padding:20px}
+@media print{header button,button{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AVNIET RESULTS PORTAL</h1>
+<p>Student Academic Results Management — Demo</p>
+</header>
+
+<main class="container">
+
+<section id="loginSection" class="card">
+<h2>Portal Login</h2>
+<label>Login as</label>
+<select id="loginType">
+<option value="student">Student</option>
+<option value="admin">Administrator</option>
+</select>
+<label>Hall-ticket number / Admin ID</label>
+<input id="loginId" placeholder="Enter ID">
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Enter password">
+<button onclick="login()">Login</button>
+<p id="loginMessage" class="message"></p>
+<p>Student demo: DEMO001 / student123</p>
+<p>Second student: DEMO002 / student123</p>
+<p>Admin demo: admin / Admin123</p>
+</section>
+
+<section id="studentSection" class="hidden">
+<div class="card">
+<h2>Student Dashboard</h2>
+<p id="studentName"></p>
+<p id="studentTicket"></p>
+<div class="stats">
+<div class="stat">SGPA: <strong id="studentSGPA"></strong></div>
+<div class="stat">Result: <strong id="studentResult"></strong></div>
+</div>
+</div>
+<div class="card">
+<h2>Subject-wise Results</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Subject</th><th>Credits</th><th>Grade</th><th>Grade Points</th></tr></thead>
+<tbody id="studentTable"></tbody>
+</table>
+</div>
+<button onclick="downloadResultPDF()">Download / Print Result PDF</button>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+</section>
+
+<section id="adminSection" class="hidden">
+<div class="card">
+<h2>Admin Dashboard</h2>
+<div class="stats">
+<div class="stat">Total Students: <strong id="totalStudents">0</strong></div>
+<div class="stat">Passed: <strong id="passedStudents">0</strong></div>
+<div class="stat">Failed: <strong id="failedStudents">0</strong></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Add Student Result</h2>
+<form id="studentForm">
+<label>Hall-ticket number</label>
+<input id="newTicket" required>
+<label>Student name</label>
+<input id="newName" required>
+<label>Semester</label>
+<select id="newSemester">
+<option value="1">Semester 1</option><option value="2">Semester 2</option>
+<option value="3">Semester 3</option><option value="4">Semester 4</option>
+<option value="5">Semester 5</option><option value="6">Semester 6</option>
+<option value="7">Semester 7</option><option value="8">Semester 8</option>
+</select>
+
+<div id="subjectInputs"></div>
+<button type="submit">Add Student Result</button>
+<p id="formMessage" class="message"></p>
+</form>
+</div>
+
+<div class="card">
+<h2>Student Records</h2>
+<input id="searchBox" placeholder="Search hall-ticket or name" oninput="renderAdminTable()">
+<div class="table-wrap">
+<table>
+<thead><tr><th>Hall-ticket</th><th>Name</th><th>Semester</th><th>SGPA</th><th>Result</th><th>Action</th></tr></thead>
+<tbody id="adminTable"></tbody>
+</table>
+</div>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+</section>
+
+</main>
+<footer>AVNIET Results Portal | Educational Demo Only</footer>
+
+<script>
+const STORAGE_KEY="avniet_demo_students_v2";
+
+const defaults={
+DEMO001:{name:"Sample Student",semester:1,subjects:[
+{name:"Mathematics",credits:4,grade:"O",points:10},
+{name:"Physics",credits:3,grade:"A+",points:9},
+{name:"Programming",credits:3,grade:"O",points:10}]},
+DEMO002:{name:"Demo Student Two",semester:1,subjects:[
+{name:"Mathematics",credits:4,grade:"C",points:5},
+{name:"Physics",credits:3,grade:"B",points:6},
+{name:"Programming",credits:3,grade:"F",points:0}]}
+};
+
+function loadStudents(){
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+return saved?JSON.parse(saved):JSON.parse(JSON.stringify(defaults));
+}catch(e){return JSON.parse(JSON.stringify(defaults));}
+}
+let students=loadStudents();
+
+function saveStudents(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(students));
+}
+
+function gradeName(p){
+return ({10:"O",9:"A+",8:"A",7:"B+",6:"B",5:"C",0:"F"})[p]||"F";
+}
+
+function calculateSGPA(s){
+let credits=0,points=0;
+s.subjects.forEach(x=>{
+credits+=Number(x.credits);
+points+=Number(x.credits)*Number(x.points);
+});
+return credits?(points/credits).toFixed(2):"0.00";
+}
+
+function getResult(s){
+return s.subjects.some(x=>Number(x.points)===0)?"FAIL":"PASS";
+}
+
+function login(){
+const type=document.getElementById("loginType").value;
+const id=document.getElementById("loginId").value.trim().toUpperCase();
+const password=document.getElementById("loginPassword").value;
+const msg=document.getElementById("loginMessage");
+msg.textContent="";
+
+if(type=== "admin"){
+if(id=== "ADMIN"&&password=== "Admin123"){
+showSection("adminSection");renderAdmin();
+}else msg.textContent="Incorrect admin ID or password.";
+return;
+}
+
+if(students[id]&&password===id){
+showSection("studentSection");renderStudent(id);
+}else msg.textContent="Incorrect hall-ticket number or password.";
+}
+
+function showSection(id){
+["loginSection","studentSection","adminSection"].forEach(x=>
+document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function renderStudent(id){
+const s=students[id];
+document.getElementById("studentName").textContent="Name: "+s.name;
+document.getElementById("studentTicket").textContent="Hall-ticket: "+id+" | Semester: "+s.semester;
+document.getElementById("studentSGPA").textContent=calculateSGPA(s);
+document.getElementById("studentResult").textContent=getResult(s);
+document.getElementById("studentTable").innerHTML=s.subjects.map(x=>
+`<tr><td>${escapeHTML(x.name)}</td><td>${x.credits}</td><td>${x.grade}</td><td>${x.points}</td></tr>`
+).join("");
+}
+
+function renderAdmin(){
+const all=Object.values(students);
+document.getElementById("totalStudents").textContent=all.length;
+document.getElementById("passedStudents").textContent=all.filter(x=>getResult(x)==="PASS").length;
+document.getElementById("failedStudents").textContent=all.filter(x=>getResult(x)==="FAIL").length;
+renderAdminTable();
+}
+
+function renderAdminTable(){
+const q=document.getElementById("searchBox").value.toLowerCase();
+const rows=Object.entries(students).filter(([id,s])=>
+id.toLowerCase().includes(q)||s.name.toLowerCase().includes(q));
+
+document.getElementById("adminTable").innerHTML=rows.map(([id,s])=>`
+<tr>
+<td>${escapeHTML(id)}</td>
+<td>${escapeHTML(s.name)}</td>
+<td>${s.semester}</td>
+<td>${calculateSGPA(s)}</td>
+<td>${getResult(s)}</td>
+<td>
+<button onclick="editStudent('${encodeURIComponent(id)}')">Edit</button>
+<button class="danger" onclick="deleteStudent('${encodeURIComponent(id)}')">Delete</button>
+</td>
+</tr>`).join("");
+}
+
+function renderSubjectInputs(){
+let html="";
+for(let i=1;i<=3;i++){
+html+=`<h3>Subject ${i}</h3>
+<label>Subject name</label><input id="s${i}" required>
+<label>Credits</label><input id="c${i}" type="number" min="1" max="10" required>
+<label>Grade</label><select id="g${i}">
+<option value="10">O — 10 points</option>
+<option value="9">A+ — 9 points</option>
+<option value="8">A — 8 points</option>
+<option value="7">B+ — 7 points</option>
+<option value="6">B — 6 points</option>
+<option value="5">C — 5 points</option>
+<option value="0">F — 0 points</option>
+</select>`;
+}
+document.getElementById("subjectInputs").innerHTML=html;
+}
+renderSubjectInputs();
+
+document.getElementById("studentForm").addEventListener("submit",function(e){
+e.preventDefault();
+const ticket=document.getElementById("newTicket").value.trim().toUpperCase();
+const name=document.getElementById("newName").value.trim();
+const semester=Number(document.getElementById("newSemester").value);
+const msg=document.getElementById("formMessage");
+
+if(!/^[A-Z0-9-]{3,30}$/.test(ticket)){
+msg.textContent="Enter a valid hall-ticket number.";return;
+}
+if(students[ticket]){
+msg.textContent="This hall-ticket number already exists.";return;
+}
+
+const subjects=[];
+for(let i=1;i<=3;i++){
+const subject=document.getElementById("s"+i).value.trim();
+const credits=Number(document.getElementById("c"+i).value);
+const points=Number(document.getElementById("g"+i).value);
+if(!subject||!Number.isInteger(credits)||credits<1||credits>10){
+msg.textContent="Enter valid subject names and credits.";return;
+}
+subjects.push({name:subject,credits,points,grade:gradeName(points)});
+}
+
+students[ticket]={name,semester,subjects};
+saveStudents();renderAdmin();this.reset();renderSubjectInputs();
+msg.textContent="Demo student result added successfully.";
+});
+
+function editStudent(encodedTicket){
+const ticket=decodeURIComponent(encodedTicket);
+const s=students[ticket];
+if(!s)return;
+
+const name=prompt("Student name:",s.name);
+if(name===null)return;
+if(!name.trim()){alert("Name cannot be empty.");return;}
+
+const sem=prompt("Semester (1–8):",s.semester);
+if(sem===null)return;
+const semester=Number(sem);
+if(!Number.isInteger(semester)||semester<1||semester>8){
+alert("Invalid semester.");return;
+}
+
+const updated=[];
+for(let i=0;i<s.subjects.length;i++){
+const old=s.subjects[i];
+const subject=prompt("Subject name:",old.name);
+if(subject===null||!subject.trim())return;
+const creditInput=prompt("Credits:",old.credits);
+if(creditInput===null)return;
+const credits=Number(creditInput);
+if(!Number.isInteger(credits)||credits<1||credits>10){
+alert("Invalid credits.");return;
+}
+const pointInput=prompt("Grade points (10,9,8,7,6,5,0):",old.points);
+if(pointInput===null)return;
+const points=Number(pointInput);
+if(![10,9,8,7,6,5,0].includes(points)){
+alert("Invalid grade points.");return;
+}
+updated.push({name:subject.trim(),credits,points,grade:gradeName(points)});
+}
+
+if(!confirm("Save these demo changes?"))return;
+students[ticket]={name:name.trim(),semester,subjects:updated};
+saveStudents();renderAdmin();
+alert("Demo record updated.");
+}
+
+function deleteStudent(encodedTicket){
+const ticket=decodeURIComponent(encodedTicket);
+if(confirm("Delete demo student "+ticket+"?")){
+delete students[ticket];saveStudents();renderAdmin();
+}
+}
+
+function downloadResultPDF(){
+const name=document.getElementById("studentName").textContent;
+const ticket=document.getElementById("studentTicket").textContent;
+const sgpa=document.getElementById("studentSGPA").textContent;
+const result=document.getElementById("studentResult").textContent;
+const rows=document.getElementById("studentTable").innerHTML;
+const win=window.open("","_blank");
+if(!win){alert("Allow pop-ups to print the result.");return;}
+win.document.write(`<!DOCTYPE html><html><head><title>Demo Result</title>
+<style>body{font-family:Arial;padding:30px}h1,h2,p{text-align:center}
+table{width:100%;border-collapse:collapse;margin-top:25px}
+td,th{border:1px solid #555;padding:10px;text-align:left}
+th{background:#e8f1ff}</style></head><body>
+<h1>AVNIET RESULTS PORTAL</h1><h2>Student Result — Demo</h2>
+<p>${escapeHTML(name)}</p><p>${escapeHTML(ticket)}</p>
+<table><tr><th>Subject</th><th>Credits</th><th>Grade</th><th>Grade Points</th></tr>
+${rows}</table><p>SGPA: ${escapeHTML(sgpa)}</p>
+<p>Result: ${escapeHTML(result)}</p>
+<p>Demo document — not an official marks memo.</p>
+<button onclick="window.print()">Print / Save as PDF</button>
+</body></html>`);
+win.document.close();
+}
+
+function logout(){
+document.getElementById("loginId").value="";
+document.getElementById("loginPassword").value="";
+document.getElementById("loginMessage").textContent="";
+showSection("loginSection");
+}
+</script>
+</body>
+</html>
