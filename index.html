@@ -3,367 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVNIET Results Portal</title>
+<meta name="theme-color" content="#2563eb">
+<title>DailyTools — Simple tools for everyday life</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f1f5fb;margin:0;color:#1e293b}
-header{background:#123c78;color:white;text-align:center;padding:22px}
-.container{max-width:1000px;width:92%;margin:25px auto}
-.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000012}
-h2{color:#123c78}
-input,select,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
-button{background:#1556a8;color:white;border:0;cursor:pointer;font-weight:bold}
-.secondary{background:#64748b}
-.danger{background:#c62828}
-.hidden{display:none}
-table{width:100%;border-collapse:collapse}
-th,td{border:1px solid #dbe3ef;padding:10px;text-align:left}
-th{background:#e8f1ff}
-.table-wrap{overflow-x:auto}
-.stats{display:flex;gap:12px;flex-wrap:wrap}
-.stat{background:#e8f1ff;padding:15px;border-radius:8px;flex:1;min-width:120px}
-.message{font-weight:bold}
-footer{text-align:center;padding:20px}
-@media print{header button,button{display:none}}
+:root{--blue:#2563eb;--blue2:#1d4ed8;--ink:#172033;--muted:#687386;--bg:#f4f7fc;--card:#fff;--line:#e5eaf2;--green:#0f9d72;--shadow:0 8px 28px rgba(28,45,80,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:250px;background:#fff;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 24px}.brand-icon{height:40px;width:40px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#60a5fa);display:grid;place-items:center;color:white;font-size:21px;font-weight:800}.brand strong{font-size:19px;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#98a2b3;font-weight:800;padding:12px 12px 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#586477;padding:11px 12px;text-align:left;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600}.nav button:hover{background:#f2f6ff;color:var(--blue)}.nav button.active{background:#eaf1ff;color:var(--blue)}.nav .ico{width:20px;text-align:center;font-size:16px}.side-note{margin:26px 7px 0;padding:14px;background:#f5f8ff;border-radius:12px;color:#64748b;font-size:11px;line-height:1.6}.main{margin-left:250px;width:calc(100% - 250px);padding:30px clamp(18px,4vw,54px) 55px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.topbar h1{font-size:27px;margin:6px 0 0;letter-spacing:-1px}.status{background:#e9f8f2;color:#13845f;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:700}.welcome{background:linear-gradient(115deg,#1d4ed8,#3b82f6 65%,#60a5fa);color:white;padding:26px 30px;border-radius:18px;box-shadow:var(--shadow);margin-bottom:26px;position:relative;overflow:hidden}.welcome:after{content:"✦";position:absolute;font-size:150px;right:55px;top:-42px;color:#ffffff18}.welcome h2{font-size:22px;margin:0 0 7px;letter-spacing:-.5px}.welcome p{margin:0;color:#e4edff;font-size:13px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:27px 0 14px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:11px;color:var(--muted)}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tool-card{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:18px;text-align:left;transition:.18s;box-shadow:0 2px 8px #17203305}.tool-card:hover{transform:translateY(-3px);border-color:#b8ccff;box-shadow:var(--shadow)}.tool-icon{height:42px;width:42px;border-radius:12px;background:#edf3ff;display:grid;place-items:center;font-size:20px;margin-bottom:14px}.tool-card strong{display:block;font-size:14px;margin-bottom:5px}.tool-card small{font-size:11px;color:var(--muted);line-height:1.4}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 3px 12px #17203305;max-width:850px}.panel-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}.panel-title .tool-icon{margin:0}.panel-title h2{font-size:19px;margin:0}.panel-title p{margin:4px 0 0;color:var(--muted);font-size:12px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:grid;gap:7px;margin-bottom:15px}.field label{font-size:12px;font-weight:700;color:#485468}.field input,.field select{width:100%;border:1px solid #dce3ee;border-radius:10px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#6b9aff;box-shadow:0 0 0 3px #2563eb18}.primary{border:0;background:var(--blue);color:white;border-radius:10px;padding:12px 17px;font-weight:700;font-size:13px}.primary:hover{background:var(--blue2)}.secondary{border:1px solid #dce3ee;background:#fff;color:#43506a;border-radius:10px;padding:11px 14px;font-weight:650;font-size:12px}.result{margin-top:18px;padding:16px;border-radius:12px;background:#f1f6ff;border:1px solid #dce8ff;display:none}.result.show{display:block}.result .big{font-size:25px;font-weight:800;color:#1d4ed8;letter-spacing:-.5px}.result .sub{font-size:12px;color:#5c6b82;margin-top:5px;line-height:1.6}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.result-box{background:#fff;border:1px solid #e0e9fa;border-radius:10px;padding:12px}.result-box small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.result-box strong{font-size:16px}.switch-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.choice{border:1px solid #dce3ee;background:#fff;color:#526078;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700}.choice.selected{background:#eaf1ff;color:var(--blue);border-color:#a9c4ff}.calc{max-width:340px}.calc-display{background:#f6f8fc;border:1px solid var(--line);border-radius:13px;padding:16px;text-align:right;margin-bottom:12px;min-height:78px;overflow:hidden}.calc-expression{font-size:12px;color:var(--muted);min-height:18px}.calc-value{font-size:29px;font-weight:750;word-break:break-all}.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc-keys button{border:0;border-radius:10px;background:#f0f3f8;padding:15px 5px;font-weight:700;color:#334155}.calc-keys button:hover{background:#e3eaf6}.calc-keys .op{background:#e8f0ff;color:#245bd2}.calc-keys .equal{background:var(--blue);color:white}.calc-keys .clear{background:#fff0ed;color:#d04c38}.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}.qr-output{margin-top:18px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.qr-box{background:white;border:1px solid var(--line);padding:12px;border-radius:12px;min-width:150px;min-height:150px;display:grid;place-items:center}.qr-box canvas,.qr-box img{max-width:100%;height:auto}.range-row{display:flex;align-items:center;gap:12px}.range-row input{flex:1}.range-row output{font-weight:800;color:var(--blue);min-width:25px}.hidden{display:none!important}.footer{margin-top:36px;color:#98a2b3;font-size:11px;text-align:center}.mobile-head{display:none}
+@media(max-width:950px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.sidebar{width:100%;height:auto;position:sticky;inset:0 0 auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 9px}.brand-icon{height:34px;width:34px}.brand strong{font-size:16px}.nav-label,.side-note{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:3px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{font-size:14px}.app{display:block}.main{margin:0;width:100%;padding:22px 15px 40px}.topbar{margin-bottom:20px}.topbar h1{font-size:23px}.status{font-size:10px}.welcome{padding:22px}.welcome h2{font-size:19px}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool-card{padding:14px}.tool-icon{height:37px;width:37px}.panel{padding:17px}.field-grid{grid-template-columns:1fr;gap:0}.section-head{margin-top:23px}}
+@media(max-width:380px){.tool-grid{grid-template-columns:1fr}.status{display:none}}
 </style>
 </head>
 <body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">D</div><div><strong>DailyTools</strong><small>Simple tools. Everyday.</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-tool="home"><span class="ico">⌂</span>Home</button>
+    <button data-tool="calculator"><span class="ico">＋</span>Calculator</button>
+    <button data-tool="age"><span class="ico">🎂</span>Age</button>
+    <button data-tool="percentage"><span class="ico">％</span>Percentage</button>
+    <button data-tool="unit"><span class="ico">⇄</span>Unit converter</button>
+    <button data-tool="qr"><span class="ico">▦</span>QR generator</button>
+    <button data-tool="date"><span class="ico">▣</span>Date</button>
+    <button data-tool="gst"><span class="ico">₹</span>GST</button>
+    <button data-tool="emi"><span class="ico">⌁</span>EMI</button>
+    <button data-tool="discount"><span class="ico">％</span>Discount</button>
+    <button data-tool="password"><span class="ico">⚿</span>Password</button>
+  </nav>
+  <div class="side-note">Free to use · No account required<br>Calculations happen on your device.</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><div class="eyebrow">YOUR EVERYDAY TOOLKIT</div><h1 id="pageTitle">Welcome to DailyTools</h1></div><div class="status">● Free · No login</div></header>
+  <section id="homeView">
+    <div class="welcome"><h2>Everything you need, in one place.</h2><p>Quick, simple and useful tools for your everyday tasks.</p></div>
+    <div class="section-head"><h2>Explore your tools</h2><span>10 tools available</span></div>
+    <div class="tool-grid">
+      <button class="tool-card" data-open="calculator"><span class="tool-icon">🧮</span><strong>Calculator</strong><small>Perform quick everyday calculations</small></button>
+      <button class="tool-card" data-open="age"><span class="tool-icon">🎂</span><strong>Age Calculator</strong><small>Find your exact age in years, months and days</small></button>
+      <button class="tool-card" data-open="percentage"><span class="tool-icon">％</span><strong>Percentage</strong><small>Calculate percentages, marks and values</small></button>
+      <button class="tool-card" data-open="unit"><span class="tool-icon">⇄</span><strong>Unit Converter</strong><small>Convert length, weight and temperature</small></button>
+      <button class="tool-card" data-open="qr"><span class="tool-icon">▦</span><strong>QR Generator</strong><small>Create a QR code from text or a link</small></button>
+      <button class="tool-card" data-open="date"><span class="tool-icon">📅</span><strong>Date Calculator</strong><small>Find the number of days between dates</small></button>
+      <button class="tool-card" data-open="gst"><span class="tool-icon">₹</span><strong>GST Calculator</strong><small>Add or remove GST from an amount</small></button>
+      <button class="tool-card" data-open="emi"><span class="tool-icon">🏦</span><strong>EMI Calculator</strong><small>Estimate monthly loan payments</small></button>
+      <button class="tool-card" data-open="discount"><span class="tool-icon">🏷️</span><strong>Discount Calculator</strong><small>Calculate sale price and savings</small></button>
+      <button class="tool-card" data-open="password"><span class="tool-icon">🔐</span><strong>Password Generator</strong><small>Generate a random strong password</small></button>
+    </div>
+  </section>
 
-<header>
-<h1>AVNIET RESULTS PORTAL</h1>
-<p>Student Academic Results Management — Demo</p>
-</header>
-
-<main class="container">
-
-<section id="loginSection" class="card">
-<h2>Portal Login</h2>
-<label>Login as</label>
-<select id="loginType">
-<option value="student">Student</option>
-<option value="admin">Administrator</option>
-</select>
-<label>Hall-ticket number / Admin ID</label>
-<input id="loginId" placeholder="Enter ID">
-<label>Password</label>
-<input id="loginPassword" type="password" placeholder="Enter password">
-<button onclick="login()">Login</button>
-<p id="loginMessage" class="message"></p>
-<p>Student demo: DEMO001 / student123</p>
-<p>Second student: DEMO002 / student123</p>
-<p>Admin demo: admin / Admin123</p>
-</section>
-
-<section id="studentSection" class="hidden">
-<div class="card">
-<h2>Student Dashboard</h2>
-<p id="studentName"></p>
-<p id="studentTicket"></p>
-<div class="stats">
-<div class="stat">SGPA: <strong id="studentSGPA"></strong></div>
-<div class="stat">Result: <strong id="studentResult"></strong></div>
-</div>
-</div>
-<div class="card">
-<h2>Subject-wise Results</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Subject</th><th>Credits</th><th>Grade</th><th>Grade Points</th></tr></thead>
-<tbody id="studentTable"></tbody>
-</table>
-</div>
-<button onclick="downloadResultPDF()">Download / Print Result PDF</button>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
-</section>
-
-<section id="adminSection" class="hidden">
-<div class="card">
-<h2>Admin Dashboard</h2>
-<div class="stats">
-<div class="stat">Total Students: <strong id="totalStudents">0</strong></div>
-<div class="stat">Passed: <strong id="passedStudents">0</strong></div>
-<div class="stat">Failed: <strong id="failedStudents">0</strong></div>
-</div>
-</div>
-
-<div class="card">
-<h2>Add Student Result</h2>
-<form id="studentForm">
-<label>Hall-ticket number</label>
-<input id="newTicket" required>
-<label>Student name</label>
-<input id="newName" required>
-<label>Semester</label>
-<select id="newSemester">
-<option value="1">Semester 1</option><option value="2">Semester 2</option>
-<option value="3">Semester 3</option><option value="4">Semester 4</option>
-<option value="5">Semester 5</option><option value="6">Semester 6</option>
-<option value="7">Semester 7</option><option value="8">Semester 8</option>
-</select>
-
-<div id="subjectInputs"></div>
-<button type="submit">Add Student Result</button>
-<p id="formMessage" class="message"></p>
-</form>
-</div>
-
-<div class="card">
-<h2>Student Records</h2>
-<input id="searchBox" placeholder="Search hall-ticket or name" oninput="renderAdminTable()">
-<div class="table-wrap">
-<table>
-<thead><tr><th>Hall-ticket</th><th>Name</th><th>Semester</th><th>SGPA</th><th>Result</th><th>Action</th></tr></thead>
-<tbody id="adminTable"></tbody>
-</table>
-</div>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
-</section>
-
+  <section id="toolView" class="hidden">
+    <div class="panel" id="toolPanel"></div>
+  </section>
+  <div class="footer">DailyTools · Free everyday utilities · Your inputs stay in your browser, except QR generation uses the QR library loaded from the internet.</div>
 </main>
-<footer>AVNIET Results Portal | Educational Demo Only</footer>
-
+</div>
 <script>
-const STORAGE_KEY="avniet_demo_students_v2";
-
-const defaults={
-DEMO001:{name:"Sample Student",semester:1,subjects:[
-{name:"Mathematics",credits:4,grade:"O",points:10},
-{name:"Physics",credits:3,grade:"A+",points:9},
-{name:"Programming",credits:3,grade:"O",points:10}]},
-DEMO002:{name:"Demo Student Two",semester:1,subjects:[
-{name:"Mathematics",credits:4,grade:"C",points:5},
-{name:"Physics",credits:3,grade:"B",points:6},
-{name:"Programming",credits:3,grade:"F",points:0}]}
+const titles={calculator:"Calculator",age:"Age Calculator",percentage:"Percentage Calculator",unit:"Unit Converter",qr:"QR Code Generator",date:"Date Calculator",gst:"GST Calculator",emi:"EMI Calculator",discount:"Discount Calculator",password:"Password Generator"};
+const icons={calculator:"🧮",age:"🎂",percentage:"％",unit:"⇄",qr:"▦",date:"📅",gst:"₹",emi:"🏦",discount:"🏷️",password:"🔐"};
+const home=document.getElementById("homeView"), toolView=document.getElementById("toolView"), panel=document.getElementById("toolPanel");
+function field(id,label,type="number",placeholder="",value=""){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}" ${type==="number"?'step="any"':''}></div>`}
+function result(id="result"){return `<div class="result" id="${id}" aria-live="polite"></div>`}
+function showResult(id,html){const el=document.getElementById(id);el.innerHTML=html;el.classList.add("show")}
+function num(id){return Number(document.getElementById(id).value)}
+function money(n){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(n)}
+function panelStart(key,desc){return `<div class="panel-title"><div class="tool-icon">${icons[key]}</div><div><h2>${titles[key]}</h2><p>${desc}</p></div></div>`}
+function openTool(key){
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tool===key));
+ document.getElementById("pageTitle").textContent=key==="home"?"Welcome to DailyTools":titles[key];
+ if(key==="home"){home.classList.remove("hidden");toolView.classList.add("hidden");return}
+ home.classList.add("hidden");toolView.classList.remove("hidden");renderTool(key);
+}
+function renderTool(key){
+ let h="";
+ if(key==="calculator"){
+ h=panelStart(key,"A clean calculator for everyday maths.")+`<div class="calc"><div class="calc-display"><div class="calc-expression" id="calcExpr">&nbsp;</div><div class="calc-value" id="calcValue">0</div></div><div class="calc-keys">
+ ${["AC","⌫","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","="].map((k,i)=>`<button class="${["÷","×","−","+","%"].includes(k)?"op":k==="? "equal":k==="AC"||k==="⌫"?"clear":""}" data-key="${k}">${k}</button>`).join("")}
+ </div></div>`;
+ } else if(key==="age"){
+ h=panelStart(key,"Enter your date of birth to calculate your exact age.")+`<div class="field-grid">${field("dob","Date of birth","date")}${field("asof","Calculate age on","date", "",new Date().toISOString().slice(0,10))}</div><button class="primary" id="ageBtn">Calculate age</button>${result()}`;
+ } else if(key==="percentage"){
+ h=panelStart(key,"Calculate a percentage, marks percentage, or find what percent one number is of another.")+`<div class="switch-row"><button class="choice selected" data-mode="of">What is X% of Y?</button><button class="choice" data-mode="score">Marks percentage</button><button class="choice" data-mode="share">X is what % of Y?</button></div><div id="percentFields">${field("p1","Percentage (%)","number","e.g. 20")}${field("p2","Number","number","e.g. 500")}</div><button class="primary" id="percentBtn">Calculate</button>${result()}`;
+ } else if(key==="unit"){
+ h=panelStart(key,"Convert common length, weight and temperature units.")+`<div class="field"><label for="unitType">Conversion type</label><select id="unitType"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option></select></div><div class="field-grid">${field("unitValue","Value","number","Enter a value","1")}<div class="field"><label for="unitFrom">From</label><select id="unitFrom"></select></div><div class="field"><label for="unitTo">To</label><select id="unitTo"></select></div></div><button class="primary" id="unitBtn">Convert</button>${result()}`;
+ } else if(key==="qr"){
+ h=panelStart(key,"Create a QR code for a website link, text, phone number or other information.")+`<div class="field"><label for="qrText">Text or URL</label><input id="qrText" type="text" placeholder="https://example.com"></div><button class="primary" id="qrBtn">Generate QR code</button><div class="qr-output"><div class="qr-box" id="qrBox">Your QR code appears here</div><button class="secondary hidden" id="qrDownload">Download QR image</button></div><p class="note">The QR code library loads from a free CDN, so an internet connection is needed for this feature. Avoid entering private or sensitive information.</p>`;
+ } else if(key==="date"){
+ h=panelStart(key,"Find the number of days between two dates.")+`<div class="field-grid">${field("date1","Start date","date")}${field("date2","End date","date", "",new Date().toISOString().slice(0,10))}</div><button class="primary" id="dateBtn">Calculate days</button>${result()}`;
+ } else if(key==="gst"){
+ h=panelStart(key,"Calculate GST added to an amount or extract GST from an inclusive amount.")+`<div class="switch-row"><button class="choice selected" data-gst="add">Add GST</button><button class="choice" data-gst="remove">Remove GST</button></div>${field("gstAmount","Amount (₹)","number","Enter amount") }<div class="field"><label for="gstRate">GST rate</label><select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div><button class="primary" id="gstBtn">Calculate GST</button>${result()}`;
+ } else if(key==="emi"){
+ h=panelStart(key,"Estimate your monthly loan EMI, total interest and total repayment.")+`<div class="field-grid">${field("loan","Loan amount (₹)","number","e.g. 500000")}${field("rate","Annual interest rate (%)","number","e.g. 9.5")}${field("months","Loan tenure (months)","number","e.g. 60")}</div><button class="primary" id="emiBtn">Calculate EMI</button>${result()}<p class="note">This is an estimate. Actual lender EMI may vary due to fees, rate changes and repayment terms.</p>`;
+ } else if(key==="discount"){
+ h=panelStart(key,"Find the final price after discount and how much you save.")+`<div class="field-grid">${field("price","Original price (₹)","number","e.g. 2000")}${field("disc","Discount (%)","number","e.g. 25")}</div><button class="primary" id="discountBtn">Calculate discount</button>${result()}`;
+ } else if(key==="password"){
+ h=panelStart(key,"Generate a random password on your device. Copy it and store it safely.")+`<div class="field"><label for="passLength">Password length</label><div class="range-row"><input id="passLength" type="range" min="8" max="40" value="16"><output id="passLengthOut">16</output></div></div><div class="field"><label><input type="checkbox" id="upper" checked> Include uppercase letters (A–Z)</label><label><input type="checkbox" id="lower" checked> Include lowercase letters (a–z)</label><label><input type="checkbox" id="numbers" checked> Include numbers (0–9)</label><label><input type="checkbox" id="symbols" checked> Include symbols (!@#$...)</label></div><button class="primary" id="passBtn">Generate password</button><div class="result show" id="passResult"><div class="big" id="passText" style="font-size:18px;overflow-wrap:anywhere">Click Generate password</div></div><button class="secondary" id="copyPass" style="margin-top:12px">Copy password</button>`;
+ }
+ panel.innerHTML=h; attach(key);
+}
+function attach(key){
+ if(key==="calculator")setupCalc();
+ if(key==="age")document.getElementById("ageBtn").onclick=()=>{
+ const a=document.getElementById("dob").value,b=document.getElementById("asof").value;if(!a||!b)return showResult("result","Please enter both dates.");
+ let d1=new Date(a+"T00:00:00"),d2=new Date(b+"T00:00:00");if(d1>d2)return showResult("result","Date of birth cannot be after the calculation date.");
+ let y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+ showResult("result",`<div class="big">${y} years, ${m} months, ${d} days</div><div class="sub">Your exact age on ${d2.toLocaleDateString("en-IN")}.</div>`);
+ };
+ if(key==="percentage")setupPercentage();
+ if(key==="unit")setupUnit();
+ if(key==="qr")setupQR();
+ if(key==="date")document.getElementById("dateBtn").onclick=()=>{
+ let a=document.getElementById("date1").value,b=document.getElementById("date2").value;if(!a||!b)return showResult("result","Please select both dates.");
+ let days=Math.abs(Date.parse(a+"T00:00:00")-Date.parse(b+"T00:00:00"))/86400000;
+ showResult("result",`<div class="big">${days.toLocaleString("en-IN")} days</div><div class="sub">Difference between the selected dates. This does not count both start and end dates inclusively.</div>`);
+ };
+ if(key==="gst")setupGST();
+ if(key==="emi")document.getElementById("emiBtn").onclick=()=>{
+ let P=num("loan"),annual=num("rate"),n=num("months");if(P<=0||annual<0||n<=0)return showResult("result","Enter a positive loan amount and tenure, and a non-negative interest rate.");
+ let r=annual/1200,emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),total=emi*n;
+ showResult("result",`<div class="big">${money(emi)} / month</div><div class="result-grid"><div class="result-box"><small>Total interest</small><strong>${money(total-P)}</strong></div><div class="result-box"><small>Total payment</small><strong>${money(total)}</strong></div></div>`);
+ };
+ if(key==="discount")document.getElementById("discountBtn").onclick=()=>{
+ let p=num("price"),d=num("disc");if(p<0||d<0||d>100||!Number.isFinite(p+d))return showResult("result","Enter a valid price and a discount from 0% to 100%.");
+ let save=p*d/100;showResult("result",`<div class="big">${money(p-save)}</div><div class="sub">Final price after discount</div><div class="result-grid"><div class="result-box"><small>You save</small><strong>${money(save)}</strong></div><div class="result-box"><small>Discount</small><strong>${d}%</strong></div></div>`);
+ };
+ if(key==="password")setupPassword();
+}
+function setupCalc(){
+ let current="0",stored=null,op=null,reset=false,expr="";const val=document.getElementById("calcValue"),ex=document.getElementById("calcExpr");
+ function update(){val.textContent=current;ex.textContent=expr||" "}
+ function calculate(){if(stored===null||!op)return;let a=stored,b=Number(current),z=0;if(op==="+")z=a+b;if(op==="−")z=a-b;if(op==="×")z=a*b;if(op==="÷")z=b===0?"Error":a/b;if(op==="%")z=a%b;expr=`${a} ${op} ${b} =`;current=String(z);stored=null;op=null;reset=true;update()}
+ document.querySelectorAll("[data-key]").forEach(btn=>btn.onclick=()=>{let k=btn.dataset.key;
+ if(k==="AC"){current="0";stored=null;op=null;expr=""}
+ else if(k==="⌫"){current=current.length>1?current.slice(0,-1):"0"}
+ else if(k==="="){calculate();return}
+ else if(["+","−","×","÷","%"].includes(k)){if(stored!==null&&!reset)calculate();stored=Number(current);op=k;expr=`${current} ${k}`;reset=true}
+ else if(k==="±"){current=String(Number(current)*-1)}
+ else if(k==="."){if(reset){current="0.";reset=false}else if(!current.includes("."))current+="."}
+ else{if(reset||current==="0"){current=k;reset=false}else if(current.length<16)current+=k}
+ update();
+ });
+}
+function setupPercentage(){
+ let mode="of";const fields=document.getElementById("percentFields");
+ function draw(){document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("selected",b.dataset.mode===mode));fields.innerHTML=mode==="of"?field("p1","Percentage (%)","number","e.g. 20")+field("p2","Number","number","e.g. 500"):mode==="score"?field("p1","Marks obtained","number","e.g. 450")+field("p2","Total marks","number","e.g. 500"):field("p1","First number (X)","number","e.g. 25")+field("p2","Second number (Y)","number","e.g. 100")}
+ document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw()});
+ document.getElementById("percentBtn").onclick=()=>{let a=num("p1"),b=num("p2");if(!Number.isFinite(a+b)||(mode!=="of"&&b===0))return showResult("result","Enter valid numbers. The second number cannot be zero.");let out=mode==="of"?a*b/100:mode==="score"?a/b*100:a/b*100;showResult("result",`<div class="big">${out.toLocaleString("en-IN",{maximumFractionDigits:6})}%</div><div class="sub">${mode==="of"?`${a}% of ${b} = ${(a*b/100).toLocaleString("en-IN")}`:mode==="score"?`${a} out of ${b} marks`:`${a} is ${out.toFixed(2)}% of ${b}`}</div>`)}
+}
+const units={
+ length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Foot:.3048,Inch:.0254},
+ weight:{Kilogram:1,Gram:.001,Milligram:.000001,Pound:.45359237,Ounce:.028349523125,Tonne:1000},
+ temp:{Celsius:"C",Fahrenheit:"F",Kelvin:"K"}
 };
-
-function loadStudents(){
-try{
-const saved=localStorage.getItem(STORAGE_KEY);
-return saved?JSON.parse(saved):JSON.parse(JSON.stringify(defaults));
-}catch(e){return JSON.parse(JSON.stringify(defaults));}
+function setupUnit(){
+ const type=document.getElementById("unitType"),from=document.getElementById("unitFrom"),to=document.getElementById("unitTo");
+ function fill(){let names=Object.keys(units[type.value]);from.innerHTML=names.map(x=>`<option>${x}</option>`).join("");to.innerHTML=names.map(x=>`<option>${x}</option>`).join("");to.selectedIndex=Math.min(1,names.length-1)}
+ type.onchange=fill;fill();
+ document.getElementById("unitBtn").onclick=()=>{let v=num("unitValue"),a=from.value,b=to.value;if(!Number.isFinite(v))return showResult("result","Enter a valid value.");let out;
+ if(type.value==="temp"){let c=a==="Celsius"?v:a==="Fahrenheit"?(v-32)*5/9:v-273.15;out=b==="Celsius"?c:b==="Fahrenheit"?c*9/5+32:c+273.15}
+ else out=v*units[type.value][a]/units[type.value][b];
+ showResult("result",`<div class="big">${out.toLocaleString("en-IN",{maximumFractionDigits:8})} ${b}</div><div class="sub">${v} ${a} = ${out.toLocaleString("en-IN",{maximumFractionDigits:8})} ${b}</div>`);
+ };
 }
-let students=loadStudents();
-
-function saveStudents(){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(students));
+function setupQR(){
+ let script=document.createElement("script");script.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";script.async=true;document.head.appendChild(script);
+ let qr=null;document.getElementById("qrBtn").onclick=()=>{let text=document.getElementById("qrText").value.trim(),box=document.getElementById("qrBox");if(!text){box.textContent="Please enter text or a URL.";return}if(!window.QRCode){box.textContent="QR library is loading. Check your internet connection and try again.";return}box.innerHTML="";qr=new QRCode(box,{text,width:180,height:180,colorDark:"#172033",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});document.getElementById("qrDownload").classList.remove("hidden")};
+ document.getElementById("qrDownload").onclick=()=>{let box=document.getElementById("qrBox"),img=box.querySelector("img"),canvas=box.querySelector("canvas"),url=img?img.src:canvas?canvas.toDataURL("image/png"):null;if(!url)return;let a=document.createElement("a");a.href=url;a.download="dailytools-qr.png";a.click()};
 }
-
-function gradeName(p){
-return ({10:"O",9:"A+",8:"A",7:"B+",6:"B",5:"C",0:"F"})[p]||"F";
+function setupGST(){
+ let mode="add";document.querySelectorAll("[data-gst]").forEach(b=>b.onclick=()=>{mode=b.dataset.gst;document.querySelectorAll("[data-gst]").forEach(x=>x.classList.toggle("selected",x===b))});
+ document.getElementById("gstBtn").onclick=()=>{let amount=num("gstAmount"),rate=num("gstRate");if(amount<0)return showResult("result","Enter a valid non-negative amount.");let gst,base,total;if(mode==="add"){base=amount;gst=base*rate/100;total=base+gst}else{total=amount;base=total/(1+rate/100);gst=total-base}showResult("result",`<div class="big">${money(total)}</div><div class="sub">${mode==="add"?"Total amount including GST":"Original amount including GST"}</div><div class="result-grid"><div class="result-box"><small>${mode==="add"?"Base amount":"Amount before GST"}</small><strong>${money(base)}</strong></div><div class="result-box"><small>GST (${rate}%)</small><strong>${money(gst)}</strong></div></div>`)};
 }
-
-function calculateSGPA(s){
-let credits=0,points=0;
-s.subjects.forEach(x=>{
-credits+=Number(x.credits);
-points+=Number(x.credits)*Number(x.points);
-});
-return credits?(points/credits).toFixed(2):"0.00";
+function setupPassword(){
+ const len=document.getElementById("passLength"),out=document.getElementById("passLengthOut");len.oninput=()=>out.value=len.value;
+ document.getElementById("passBtn").onclick=()=>{let sets=[];if(document.getElementById("upper").checked)sets.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");if(document.getElementById("lower").checked)sets.push("abcdefghijklmnopqrstuvwxyz");if(document.getElementById("numbers").checked)sets.push("0123456789");if(document.getElementById("symbols").checked)sets.push("!@#$%^&*()-_=+[]{}?");if(!sets.length){document.getElementById("passText").textContent="Select at least one character type.";return}
+ let chars=sets.join(""),arr=[];let random=(max)=>{let a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%max};sets.forEach(s=>arr.push(s[random(s.length)]));while(arr.length<Number(len.value))arr.push(chars[random(chars.length)]);for(let i=arr.length-1;i>0;i--){let j=random(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}document.getElementById("passText").textContent=arr.join("")};
+ document.getElementById("copyPass").onclick=async()=>{let t=document.getElementById("passText").textContent;if(!t||t.startsWith("Select")||t.startsWith("Click"))return;try{await navigator.clipboard.writeText(t);document.getElementById("copyPass").textContent="Copied!"}catch(e){document.getElementById("copyPass").textContent="Copy unavailable"}};
 }
-
-function getResult(s){
-return s.subjects.some(x=>Number(x.points)===0)?"FAIL":"PASS";
-}
-
-function login(){
-const type=document.getElementById("loginType").value;
-const id=document.getElementById("loginId").value.trim().toUpperCase();
-const password=document.getElementById("loginPassword").value;
-const msg=document.getElementById("loginMessage");
-msg.textContent="";
-
-if(type=== "admin"){
-if(id=== "ADMIN"&&password=== "Admin123"){
-showSection("adminSection");renderAdmin();
-}else msg.textContent="Incorrect admin ID or password.";
-return;
-}
-
-if(students[id]&&password===id){
-showSection("studentSection");renderStudent(id);
-}else msg.textContent="Incorrect hall-ticket number or password.";
-}
-
-function showSection(id){
-["loginSection","studentSection","adminSection"].forEach(x=>
-document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-}
-
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
-}
-
-function renderStudent(id){
-const s=students[id];
-document.getElementById("studentName").textContent="Name: "+s.name;
-document.getElementById("studentTicket").textContent="Hall-ticket: "+id+" | Semester: "+s.semester;
-document.getElementById("studentSGPA").textContent=calculateSGPA(s);
-document.getElementById("studentResult").textContent=getResult(s);
-document.getElementById("studentTable").innerHTML=s.subjects.map(x=>
-`<tr><td>${escapeHTML(x.name)}</td><td>${x.credits}</td><td>${x.grade}</td><td>${x.points}</td></tr>`
-).join("");
-}
-
-function renderAdmin(){
-const all=Object.values(students);
-document.getElementById("totalStudents").textContent=all.length;
-document.getElementById("passedStudents").textContent=all.filter(x=>getResult(x)==="PASS").length;
-document.getElementById("failedStudents").textContent=all.filter(x=>getResult(x)==="FAIL").length;
-renderAdminTable();
-}
-
-function renderAdminTable(){
-const q=document.getElementById("searchBox").value.toLowerCase();
-const rows=Object.entries(students).filter(([id,s])=>
-id.toLowerCase().includes(q)||s.name.toLowerCase().includes(q));
-
-document.getElementById("adminTable").innerHTML=rows.map(([id,s])=>`
-<tr>
-<td>${escapeHTML(id)}</td>
-<td>${escapeHTML(s.name)}</td>
-<td>${s.semester}</td>
-<td>${calculateSGPA(s)}</td>
-<td>${getResult(s)}</td>
-<td>
-<button onclick="editStudent('${encodeURIComponent(id)}')">Edit</button>
-<button class="danger" onclick="deleteStudent('${encodeURIComponent(id)}')">Delete</button>
-</td>
-</tr>`).join("");
-}
-
-function renderSubjectInputs(){
-let html="";
-for(let i=1;i<=3;i++){
-html+=`<h3>Subject ${i}</h3>
-<label>Subject name</label><input id="s${i}" required>
-<label>Credits</label><input id="c${i}" type="number" min="1" max="10" required>
-<label>Grade</label><select id="g${i}">
-<option value="10">O — 10 points</option>
-<option value="9">A+ — 9 points</option>
-<option value="8">A — 8 points</option>
-<option value="7">B+ — 7 points</option>
-<option value="6">B — 6 points</option>
-<option value="5">C — 5 points</option>
-<option value="0">F — 0 points</option>
-</select>`;
-}
-document.getElementById("subjectInputs").innerHTML=html;
-}
-renderSubjectInputs();
-
-document.getElementById("studentForm").addEventListener("submit",function(e){
-e.preventDefault();
-const ticket=document.getElementById("newTicket").value.trim().toUpperCase();
-const name=document.getElementById("newName").value.trim();
-const semester=Number(document.getElementById("newSemester").value);
-const msg=document.getElementById("formMessage");
-
-if(!/^[A-Z0-9-]{3,30}$/.test(ticket)){
-msg.textContent="Enter a valid hall-ticket number.";return;
-}
-if(students[ticket]){
-msg.textContent="This hall-ticket number already exists.";return;
-}
-
-const subjects=[];
-for(let i=1;i<=3;i++){
-const subject=document.getElementById("s"+i).value.trim();
-const credits=Number(document.getElementById("c"+i).value);
-const points=Number(document.getElementById("g"+i).value);
-if(!subject||!Number.isInteger(credits)||credits<1||credits>10){
-msg.textContent="Enter valid subject names and credits.";return;
-}
-subjects.push({name:subject,credits,points,grade:gradeName(points)});
-}
-
-students[ticket]={name,semester,subjects};
-saveStudents();renderAdmin();this.reset();renderSubjectInputs();
-msg.textContent="Demo student result added successfully.";
-});
-
-function editStudent(encodedTicket){
-const ticket=decodeURIComponent(encodedTicket);
-const s=students[ticket];
-if(!s)return;
-
-const name=prompt("Student name:",s.name);
-if(name===null)return;
-if(!name.trim()){alert("Name cannot be empty.");return;}
-
-const sem=prompt("Semester (1–8):",s.semester);
-if(sem===null)return;
-const semester=Number(sem);
-if(!Number.isInteger(semester)||semester<1||semester>8){
-alert("Invalid semester.");return;
-}
-
-const updated=[];
-for(let i=0;i<s.subjects.length;i++){
-const old=s.subjects[i];
-const subject=prompt("Subject name:",old.name);
-if(subject===null||!subject.trim())return;
-const creditInput=prompt("Credits:",old.credits);
-if(creditInput===null)return;
-const credits=Number(creditInput);
-if(!Number.isInteger(credits)||credits<1||credits>10){
-alert("Invalid credits.");return;
-}
-const pointInput=prompt("Grade points (10,9,8,7,6,5,0):",old.points);
-if(pointInput===null)return;
-const points=Number(pointInput);
-if(![10,9,8,7,6,5,0].includes(points)){
-alert("Invalid grade points.");return;
-}
-updated.push({name:subject.trim(),credits,points,grade:gradeName(points)});
-}
-
-if(!confirm("Save these demo changes?"))return;
-students[ticket]={name:name.trim(),semester,subjects:updated};
-saveStudents();renderAdmin();
-alert("Demo record updated.");
-}
-
-function deleteStudent(encodedTicket){
-const ticket=decodeURIComponent(encodedTicket);
-if(confirm("Delete demo student "+ticket+"?")){
-delete students[ticket];saveStudents();renderAdmin();
-}
-}
-
-function downloadResultPDF(){
-const name=document.getElementById("studentName").textContent;
-const ticket=document.getElementById("studentTicket").textContent;
-const sgpa=document.getElementById("studentSGPA").textContent;
-const result=document.getElementById("studentResult").textContent;
-const rows=document.getElementById("studentTable").innerHTML;
-const win=window.open("","_blank");
-if(!win){alert("Allow pop-ups to print the result.");return;}
-win.document.write(`<!DOCTYPE html><html><head><title>Demo Result</title>
-<style>body{font-family:Arial;padding:30px}h1,h2,p{text-align:center}
-table{width:100%;border-collapse:collapse;margin-top:25px}
-td,th{border:1px solid #555;padding:10px;text-align:left}
-th{background:#e8f1ff}</style></head><body>
-<h1>AVNIET RESULTS PORTAL</h1><h2>Student Result — Demo</h2>
-<p>${escapeHTML(name)}</p><p>${escapeHTML(ticket)}</p>
-<table><tr><th>Subject</th><th>Credits</th><th>Grade</th><th>Grade Points</th></tr>
-${rows}</table><p>SGPA: ${escapeHTML(sgpa)}</p>
-<p>Result: ${escapeHTML(result)}</p>
-<p>Demo document — not an official marks memo.</p>
-<button onclick="window.print()">Print / Save as PDF</button>
-</body></html>`);
-win.document.close();
-}
-
-function logout(){
-document.getElementById("loginId").value="";
-document.getElementById("loginPassword").value="";
-document.getElementById("loginMessage").textContent="";
-showSection("loginSection");
-}
+document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("[data-tool]");if(b)openTool(b.dataset.tool)});
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.open)));
+openTool("home");
 </script>
 </body>
 </html>
